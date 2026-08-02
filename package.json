@@ -1,0 +1,25 @@
+{
+  "name": "@workspace/rose-bot",
+  "version": "1.0.0",
+  "description": "Rose — a Discord server bot with AI chat, guide system, and auto-responder",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "deploy-commands": "ts-node src/handlers/deployCommands.ts"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5",
+    "openai": "^4.47.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  }
+}
