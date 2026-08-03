@@ -25,11 +25,6 @@ export async function execute(message: Message): Promise<void> {
     .replace(/<@!?\d+>/g, '')
     .trim();
 
-  if (!userText) {
-    await message.reply("Hey! How can I help you? 😊");
-    return;
-  }
-
   if ('sendTyping' in message.channel) await message.channel.sendTyping();
 
   // Search guides first before hitting the AI
