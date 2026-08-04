@@ -1,10 +1,11 @@
 {
-  "name": "@workspace/rose-bot",
+  "name": "rose-bot",
   "version": "1.0.0",
   "description": "Rose — a Discord server bot with AI chat, guide system, and auto-responder",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=22.5.0",
+    "npm": ">=10.0.0"
   },
   "scripts": {
     "dev": "ts-node src/index.ts",
