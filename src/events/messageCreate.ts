@@ -34,12 +34,17 @@ export async function execute(message: Message): Promise<void> {
     return;
   }
 
-  // Fall back to AI
+  // Fall back to AI.
+  // The try block wraps ONLY askAI() so that a Discord send-error after the
+  // first message was already delivered does not trigger a second reply.
+  let aiResponse: string;
   try {
-    const aiResponse = await askAI(userText);
-    await message.reply(aiResponse);
+    aiResponse = await askAI(userText);
   } catch (error) {
     console.error('AI request failed:', error);
     await message.reply('Sorry, I ran into an issue. Please try again!');
+    return;
   }
+
+  await message.reply(aiResponse);
 }
