@@ -5,6 +5,7 @@ import {
   ChannelType,
 } from 'discord.js';
 import { addGuide } from '../database';
+import { logSend } from '../utils/debugSend';
 
 export const data = new SlashCommandBuilder()
   .setName('add-guide')
@@ -31,6 +32,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
 
   addGuide(channel.id, channel.name ?? channel.id, description);
 
+  logSend({ label: '/add-guide reply', channelId: interaction.channelId, guildId: interaction.guildId });
   await interaction.reply({
     content: `✅ Guide added for <#${channel.id}> — "${description}"`,
     ephemeral: true,

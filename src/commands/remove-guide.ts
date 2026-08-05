@@ -5,6 +5,7 @@ import {
   ChannelType,
 } from 'discord.js';
 import { removeGuide } from '../database';
+import { logSend } from '../utils/debugSend';
 
 export const data = new SlashCommandBuilder()
   .setName('remove-guide')
@@ -23,11 +24,13 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const deleted = removeGuide(channel.id);
 
   if (deleted) {
+    logSend({ label: '/remove-guide reply (deleted)', channelId: interaction.channelId, guildId: interaction.guildId });
     await interaction.reply({
       content: `✅ Guide for <#${channel.id}> has been removed.`,
       ephemeral: true,
     });
   } else {
+    logSend({ label: '/remove-guide reply (not found)', channelId: interaction.channelId, guildId: interaction.guildId });
     await interaction.reply({
       content: `⚠️ No guide found for <#${channel.id}>.`,
       ephemeral: true,

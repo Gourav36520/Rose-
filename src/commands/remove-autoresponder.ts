@@ -4,6 +4,7 @@ import {
   PermissionFlagsBits,
 } from 'discord.js';
 import { removeAutoResponder } from '../database';
+import { logSend } from '../utils/debugSend';
 
 export const data = new SlashCommandBuilder()
   .setName('remove-autoresponder')
@@ -22,11 +23,13 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
   const deleted = removeAutoResponder(trigger);
 
   if (deleted) {
+    logSend({ label: '/remove-autoresponder reply (deleted)', channelId: interaction.channelId, guildId: interaction.guildId });
     await interaction.reply({
       content: `✅ Auto-responder for \`${trigger}\` has been removed.`,
       ephemeral: true,
     });
   } else {
+    logSend({ label: '/remove-autoresponder reply (not found)', channelId: interaction.channelId, guildId: interaction.guildId });
     await interaction.reply({
       content: `⚠️ No auto-responder found for \`${trigger}\`.`,
       ephemeral: true,

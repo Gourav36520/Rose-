@@ -4,6 +4,7 @@ import {
   PermissionFlagsBits,
 } from 'discord.js';
 import { addAutoResponder } from '../database';
+import { logSend } from '../utils/debugSend';
 
 export const data = new SlashCommandBuilder()
   .setName('add-autoresponder')
@@ -30,6 +31,7 @@ export async function execute(interaction: ChatInputCommandInteraction): Promise
 
   addAutoResponder(trigger, response);
 
+  logSend({ label: '/add-autoresponder reply', channelId: interaction.channelId, guildId: interaction.guildId });
   await interaction.reply({
     content: `✅ Auto-responder set: \`${trigger}\` → "${response}"`,
     ephemeral: true,

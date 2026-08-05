@@ -1,5 +1,6 @@
-import { Events, Interaction, ChatInputCommandInteraction } from 'discord.js';
+import { Events, Interaction } from 'discord.js';
 import { RoseClient } from '../handlers/commandHandler';
+import { logSend } from '../utils/debugSend';
 
 export const name = Events.InteractionCreate;
 export const once = false;
@@ -11,18 +12,21 @@ export async function execute(interaction: Interaction): Promise<void> {
   const command = client.commands.get(interaction.commandName);
 
   if (!command) {
-    console.warn(`Unknown command received: ${interaction.commandName}`);
+    console.error(`No command matching ${interaction.commandName} was found.`);
     return;
   }
 
   try {
-    await command.execute(interaction as ChatInputCommandInteraction);
+    await command.execute(interaction);
   } catch (error) {
     console.error(`Error executing /${interaction.commandName}:`, error);
-    const msg = { content: '❌ An error occurred while running this command.', ephemeral: true };
+
+    const msg = { content: '❌ There was an error while executing this command!', ephemeral: true };
     if (interaction.replied || interaction.deferred) {
+      logSend({ label: `interactionCreate followUp /${interaction.commandName}`, channelId: interaction.channelId ?? undefined, guildId: interaction.guildId });
       await interaction.followUp(msg);
     } else {
+      logSend({ label: `interactionCreate error reply /${interaction.commandName}`, channelId: interaction.channelId ?? undefined, guildId: interaction.guildId });
       await interaction.reply(msg);
     }
   }
